@@ -11,7 +11,9 @@ import {
   Calendar,
   Search,
   Filter,
+  ArrowRight,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { TimeSlotPicker } from '../components/booking/TimeSlotPicker';
 import { MaterialList } from '../components/booking/MaterialList';
@@ -27,6 +29,7 @@ import {
 import { cn } from '../lib/utils';
 
 export default function Booking() {
+  const navigate = useNavigate();
   const {
     labs,
     devices,
@@ -141,10 +144,6 @@ export default function Booking() {
     if (result) {
       setSuccess(true);
       refreshBookings();
-      setTimeout(() => {
-        setSuccess(false);
-        setSelectedDevice(null);
-      }, 2000);
     }
   };
 
@@ -166,7 +165,25 @@ export default function Booking() {
             <CheckCircle2 className="w-10 h-10 text-green-500" />
           </div>
           <h3 className="text-xl font-bold text-white mb-2">预约成功！</h3>
-          <p className="text-slate-400">系统已记录您的预约，祝您实验顺利</p>
+          <p className="text-slate-400 mb-6">系统已记录您的预约，祝您实验顺利</p>
+          <div className="flex items-center justify-center gap-3">
+            <button
+              onClick={() => {
+                setSuccess(false);
+                setSelectedDevice(null);
+              }}
+              className="px-5 py-2.5 rounded-lg text-sm font-medium text-slate-300 bg-slate-700/50 hover:bg-slate-700 transition-colors"
+            >
+              继续预约
+            </button>
+            <button
+              onClick={() => navigate('/my-bookings')}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium text-white bg-gradient-to-r from-green-500 to-emerald-500 hover:shadow-lg hover:shadow-green-500/25 transition-all"
+            >
+              查看我的预约
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">

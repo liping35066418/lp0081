@@ -167,3 +167,10 @@ export const EXPERIMENT_STATUS_COLORS: Record<ExperimentStatus, { bg: string; te
   paused: { bg: 'bg-amber-500', text: 'text-amber-400', ring: 'ring-amber-500/20', label: '已暂停' },
   completed: { bg: 'bg-green-500', text: 'text-green-400', ring: 'ring-green-500/20', label: '已完成' },
 };
+
+export const BOOKING_STATUS_COLORS: Record<BookingStatus, { bg: string; text: string; ring: string; label: string }> = {
+  pending: { bg: 'bg-amber-500', text: 'text-amber-400', ring: 'ring-amber-500/20', label: '待审批' },
+  confirmed: { bg: 'bg-green-500', text: 'text-green-400', ring: 'ring-green-500/20', label: '已确认' },
+  cancelled: { bg: 'bg-slate-500', text: 'text-slate-400', ring: 'ring-slate-500/20', label: '已取消' },
+  completed: { bg: 'bg-blue-500', text: 'text-blue-400', ring: 'ring-blue-500/20', label: '已完成' },
+};

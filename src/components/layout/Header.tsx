@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Calendar, Cpu, Bell, User, CalendarCheck2 } from 'lucide-react';
+import { LayoutDashboard, Calendar, Cpu, Bell, User, CalendarCheck2, ClipboardList } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 
 export function Header() {
@@ -7,6 +7,7 @@ export function Header() {
   const navItems = [
     { to: '/', label: '仪表盘', icon: LayoutDashboard },
     { to: '/booking', label: '预约', icon: CalendarCheck2 },
+    { to: '/my-bookings', label: '我的预约', icon: ClipboardList },
     { to: '/schedule', label: '排班管理', icon: Calendar },
     { to: '/devices', label: '设备管理', icon: Cpu },
   ];
